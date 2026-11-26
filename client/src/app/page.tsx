@@ -4,6 +4,7 @@ import {
   achievements,
   education,
   experience,
+  leadership,
   otherProjects,
   projects,
   site,
@@ -307,6 +308,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         <div className="mt-7 flex flex-wrap gap-3">
           {project.links.map((link) => {
             const primary = link.label === "Live demo";
+            const github = link.href.includes("github.com");
             return (
               <a
                 key={link.href}
@@ -319,9 +321,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                     : "inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium transition-colors hover:border-subtle"
                 }
               >
-                {!primary && <BrandIcon name="github" size={15} />}
+                {github && <BrandIcon name="github" size={15} />}
                 {link.label}
-                {primary && <ArrowUpRight width={14} height={14} />}
+                {!github && (
+                  <ArrowUpRight
+                    width={14}
+                    height={14}
+                    className={primary ? undefined : "text-muted"}
+                  />
+                )}
               </a>
             );
           })}
@@ -335,7 +343,7 @@ function Skills() {
   return (
     <Section id="skills" eyebrow="Toolkit" title="What I work with">
       <Reveal>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {skills.map((s) => (
             <div key={s.group} className="rounded-2xl border border-line bg-card p-6">
               <h3 className="text-sm font-medium text-muted">{s.group}</h3>
@@ -360,9 +368,39 @@ function Skills() {
 
 function Recognition() {
   return (
-    <Section id="recognition" eyebrow="Recognition" title="Competitive programming and education">
+    <Section
+      id="recognition"
+      eyebrow="Leadership and recognition"
+      title="Hackathons, competitive programming and education"
+    >
       <Reveal>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-5 md:grid-cols-2">
+          {leadership.map((l) => (
+            <li
+              key={l.org}
+              className="flex h-full gap-4 rounded-2xl border border-line bg-card p-6"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-bg">
+                {l.icon ? (
+                  <BrandIcon name={l.icon} size={18} colored />
+                ) : (
+                  <span className="text-[11px] font-semibold">{l.initials}</span>
+                )}
+              </span>
+              <div>
+                <p className="font-medium">
+                  {l.role} <span className="text-muted">· {l.org}</span>
+                </p>
+                {l.period && <p className="mt-0.5 font-mono text-xs text-subtle">{l.period}</p>}
+                <p className="mt-2 text-sm leading-relaxed text-muted">{l.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal className="mt-5">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((a) => {
             const body = (
               <>
@@ -420,11 +458,11 @@ function Contact() {
         <div className="grid gap-12 rounded-3xl border border-line bg-card p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-12">
           <div>
             <p className="text-2xl font-semibold tracking-tight text-balance">
-              Hiring for an ML or backend role? I&apos;d like to hear about it.
+              Hiring for AI training, LLM evaluation or ML work? I&apos;d like to hear about it.
             </p>
             <p className="mt-4 max-w-[48ch] leading-relaxed text-muted">
-              Email works best. I&apos;m also open to internships and freelance projects that
-              involve shipping a model into a real product.
+              Email works best. I&apos;m available 30–40 hours a week, with flexible hours that
+              overlap US time zones.
             </p>
             <div className="mt-8">
               <CopyEmail email={site.email} />
@@ -445,7 +483,7 @@ function Contact() {
               ))}
             </ul>
           </div>
-          <ContactForm email={site.email} />
+          <ContactForm email={site.formInbox} />
         </div>
       </Reveal>
     </Section>

@@ -4,16 +4,22 @@
 export const site = {
   url: "https://portfolio-n-5uz6.vercel.app",
   name: "Nihal Yadav",
-  role: "Machine Learning Engineer",
+  role: "AI Trainer & Code Evaluator",
+  tagline: "LLM evaluation, rubrics and automated grading",
   location: "Ghaziabad, India",
   timezone: "IST, UTC+5:30",
-  email: "ynihal494@gmail.com",
+  email: "nihalofficial156@gmail.com",
+  // Inbox the contact form forwards to through FormSubmit. FormSubmit only delivers to
+  // an address after a one-time activation, so this stays on the already-activated inbox.
+  // To switch it to `email` above: change it, send one test message from the live site,
+  // then click the activation link FormSubmit emails to that address.
+  formInbox: "ynihal494@gmail.com",
   // To update: replace client/public/Nihal-Yadav-Resume.pdf with the new file.
   resumeUrl: "/Nihal-Yadav-Resume.pdf",
-  availability: "Open to remote ML and backend roles",
-  headline: "I build machine learning systems and the backends that serve them.",
+  availability: "Available 30–40 hrs/week · overlaps US time zones",
+  headline: "I evaluate frontier LLMs and coding agents, and build the graders that score them.",
   intro:
-    "I train models and build the services that run them: data pipelines, inference APIs, and the small interfaces people use to check the results. Computer science student at AKGEC, currently interning as an ML engineer at Mirai School of Technology.",
+    "AI trainer with 1.5 years of experience at Handshake AI and AfterQuery. I write agentic coding and computer-use benchmark tasks, build deterministic graders, calibrate difficulty against live models and work out why model outputs fail. B.Tech AI/ML graduate from AKGEC, strong in Python, JavaScript and C++.",
   socials: [
     { label: "GitHub", href: "https://github.com/NIHAL670", icon: "github" },
     {
@@ -27,10 +33,10 @@ export const site = {
 };
 
 export const stats = [
-  { value: "1500", label: "LeetCode max rating" },
-  { value: "360+", label: "LeetCode problems solved" },
-  { value: "Pupil", label: "Codeforces rank" },
-  { value: "4", label: "Internships and roles" },
+  { value: "1.5 yrs", label: "Evaluating frontier LLMs" },
+  { value: "12 of 13", label: "Benchmark tasks approved" },
+  { value: "100+", label: "Rubric checks in larger graders" },
+  { value: "550+", label: "LeetCode and Codeforces problems" },
 ];
 
 export type Experience = {
@@ -45,52 +51,40 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "Handshake AI",
+    company: "Handshake AI Fellowship",
     logo: "handshake",
-    role: "LLM Evaluator",
-    period: "Sep 2026 — Nov 2026",
-    location: "Remote",
+    role: "AI Trainer, Software Engineering and LLM Evaluation",
+    period: "Jul 2025 — Present",
+    location: "Remote · Contract",
     points: [
-      "Evaluating large language model responses for correctness, reasoning and instruction-following against detailed rubrics.",
-      "Writing difficult computer science and machine learning prompts to find where models fail, with written explanations of each failure.",
-      "Comparing and ranking alternative model answers, with justifications that feed into model improvement.",
+      "Authored 5 multi-file software engineering tasks (frontend and systems-level) for a frontier agentic coding benchmark that tests how well AI models write and fix real code. All 5 cleared the project's quality gates.",
+      "Built a deterministic grading harness for each task, pairing a reference solution with an automated rubric of 100+ checks on larger tasks so every model response is scored reproducibly.",
+      "Calibrated difficulty by running candidate LLMs and comparing pass rates across test setups, then tuned each task to a target pass-rate band that separates strong models from weak ones.",
+      "Reviewed failing model runs to separate genuine model errors from specification defects, and wrote concise pass/fail justifications. Found and removed a recurring spec-vs-reference contradiction that was producing false-negative grades.",
     ],
-    stack: ["LLM evaluation", "Prompt design", "Python"],
+    stack: ["LLM evaluation", "Rubric design", "Automated grading", "Python", "JavaScript"],
   },
   {
-    company: "Mirai School of Technology",
-    role: "Machine Learning Intern",
-    period: "Jun 2026 — Present",
-    location: "Remote",
+    company: "AfterQuery",
+    role: "Expert, AI Agent Benchmark Tasks",
+    period: "Jun 2025 — May 2026",
+    location: "Remote · Contract",
     points: [
-      "Designing and tuning deep neural networks for computer vision tasks in agriculture automation pipelines.",
-      "Deploying model inference endpoints with FastAPI and Docker on AWS.",
-      "Cut data preprocessing time by about 40% with parallel processing and vectorised queries.",
+      "Shipped 7 expert tasks through a strict multi-stage review pipeline (7 of 8 submissions approved). Each task captured hard, realistic computer work that current frontier AI agents cannot complete.",
+      "Packaged each task in the Harbor format: a precise instruction, a containerised environment, a sealed verifier that grades the agent's final result, and a reference solution where required.",
     ],
-    stack: ["Python", "TensorFlow", "FastAPI", "Docker", "AWS"],
-  },
-  {
-    company: "GeeksforGeeks",
-    logo: "geeksforgeeks",
-    role: "Campus Mantri",
-    period: "Jan 2026 — May 2026",
-    location: "AKGEC, Ghaziabad",
-    points: [
-      "Selected as the campus technical ambassador to grow the coding and competitive programming community at AKGEC.",
-      "Ran coding contests, algorithm study groups and placement preparation sessions.",
-      "Received a letter of recommendation from GeeksforGeeks for leading the campus community.",
-    ],
+    stack: ["Agent benchmarks", "Harbor", "Containers", "Verifiers"],
   },
   {
     company: "Infosys Springboard",
     logo: "infosys",
     role: "Machine Learning Intern",
-    period: "Nov 2025 — Jan 2026",
+    period: "Apr 2025 — Jan 2026",
     location: "Remote",
     points: [
-      "Built an end-to-end cryptocurrency price prediction system with LSTM/RNN and Random Forest models, deployed as a live Streamlit app.",
+      "Built and deployed a Streamlit crypto price-forecasting app with multi-step forecasts and confidence intervals.",
       "Engineered time-series features from historical OHLCV data via the Yahoo Finance API, with sliding-window preprocessing and MinMax scaling for the LSTM inputs.",
-      "Benchmarked LSTM, GRU, Random Forest and XGBoost on RMSE and MAE and shipped the best performer per forecast window.",
+      "Compared LSTM, GRU, Random Forest and XGBoost; the best model cut RMSE by 20–30% against a naive baseline.",
       "Completed the internship with distinction.",
     ],
     stack: ["Python", "TensorFlow", "scikit-learn", "XGBoost", "Streamlit"],
@@ -117,34 +111,35 @@ export const projects: Project[] = [
   {
     slug: "ironwall",
     title: "IronWall AI",
-    context: "Audio deepfake detection · Team X-01",
+    context: "Speech deepfake detection · Preprint, Oct 2026",
     summary:
-      "Listens to an uploaded clip or a live microphone and decides whether the voice is human or AI-generated, with a confidence score and a short written explanation of the verdict.",
+      "Listens to an uploaded clip or a live microphone and decides whether the voice is human or AI-generated, including clips where only part of the speech is synthetic, with a confidence score and a short written explanation of the verdict.",
     points: [
-      "TensorFlow model on a multilingual wav2vec2-XLSR-53 backbone, served from FastAPI. Supports English, Hindi, Tamil, Telugu and Malayalam.",
-      "Audio is scored in overlapping 5-second windows, so a short synthetic segment can't hide inside otherwise real speech.",
-      "The inference server batches chunks from concurrent requests into a single model call.",
+      "Chunk-level, explainable pipeline for real-time detection of fully and partially synthetic speech. Audio is scored in 5 s sliding windows with a 2.5 s stride, so a short synthetic segment can't hide inside otherwise real speech.",
+      "Fine-tuned wav2vec2-large-xlsr-53 (300M parameters) on 2× T4 GPUs to 89% accuracy. Supports English, Hindi, Tamil, Telugu and Malayalam.",
+      "Served through async FastAPI with cross-request dynamic batching, live-microphone streaming and a React dashboard.",
     ],
     decision: {
-      title: "Run-length verdicts instead of max(score) > threshold",
-      body: "A single window spiking on a cough or a clipped sample was enough to flag a whole clip. Deciding on the share and persistence of flagged windows, plus a trimmed mean for the reported score, removed most of those false positives.",
+      title: "A 20% trimmed mean instead of max(score) > threshold",
+      body: "A single window spiking on a cough, a clipped sample or a codec artifact was enough to flag a whole clip. Aggregating the window scores with a 20% trimmed mean discards those outliers, which cut most of the false positives.",
     },
-    stack: ["TensorFlow", "Hugging Face", "FastAPI", "React", "Docker"],
+    stack: ["wav2vec2", "TensorFlow", "Hugging Face", "FastAPI", "React", "Docker"],
     metrics: [
+      { value: "89%", label: "Accuracy" },
+      { value: "300M", label: "Parameters fine-tuned" },
+      { value: "5 s", label: "Window, 2.5 s stride" },
       { value: "5", label: "Languages supported" },
-      { value: "5 s", label: "Analysis window" },
-      // { value: "—", label: "Test accuracy" },
-      // { value: "— ms", label: "Latency per 5 s chunk" },
     ],
     links: [
+      { label: "Paper", href: "https://doi.org/10.5281/zenodo.23755056" },
       { label: "Source", href: "https://github.com/NIHAL670/DEEP-FAKE-DETECTION-MODEL" },
     ],
     pipeline: [
       "Upload or live mic",
-      "5 s overlapping windows",
-      "wav2vec2-XLSR-53",
-      "Cross-request batching",
-      "Run-length verdict",
+      "5 s windows, 2.5 s stride",
+      "wav2vec2-large-XLSR-53",
+      "Async FastAPI, dynamic batching",
+      "20% trimmed-mean verdict",
     ],
   },
   {
@@ -161,12 +156,12 @@ export const projects: Project[] = [
       title: "Calibrated probabilities over raw softmax",
       body: "Calibration needed a held-out set, which cost about 15% of the training data. For advice that can cost a farmer a season, a confidence score that matches real accuracy was worth more than the extra data.",
     },
-    stack: ["scikit-learn", "TensorFlow", "Keras", "Streamlit", "Docker"],
+    stack: ["scikit-learn", "CNN", "TensorFlow", "Keras", "Streamlit", "Docker"],
     metrics: [
+      { value: "89%", label: "Crop recommender test accuracy" },
+      { value: "92%", label: "Leaf disease validation accuracy" },
       { value: "7", label: "Crop types" },
       { value: "6", label: "Plant species" },
-      // { value: "—%", label: "Top-3 crop accuracy" },
-      // { value: "—%", label: "Disease detection accuracy" },
     ],
     links: [
       {
@@ -222,8 +217,7 @@ export const projects: Project[] = [
     stack: ["TensorFlow", "Keras", "scikit-learn", "Streamlit"],
     metrics: [
       { value: "4", label: "Models benchmarked" },
-      // { value: "—", label: "Best RMSE (BTC, test set)" },
-      // { value: "— days", label: "Forecast horizon" },
+      { value: "20–30%", label: "Lower RMSE than a naive baseline" },
     ],
     links: [
       {
@@ -265,17 +259,74 @@ export const otherProjects = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["Python", "C++", "JavaScript", "C", "SQL"] },
+  {
+    group: "LLM training and evaluation",
+    items: [
+      "Rubric design",
+      "Rubric-based rating",
+      "Code review of model output",
+      "Debugging model-generated code",
+      "Benchmark task authoring",
+      "Automated grader design",
+      "Model failure analysis",
+      "Difficulty calibration",
+    ],
+  },
+  {
+    group: "Programming",
+    items: [
+      "Python",
+      "JavaScript",
+      "C++",
+      "C",
+      "SQL",
+      "Data structures and algorithms",
+      "Object-oriented programming",
+    ],
+  },
   {
     group: "Machine learning",
-    items: ["TensorFlow", "Keras", "scikit-learn", "XGBoost", "Pandas", "NumPy", "OpenCV"],
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Hugging Face Transformers",
+      "scikit-learn",
+      "XGBoost",
+      "Pandas",
+      "NumPy",
+      "Keras",
+    ],
   },
-  { group: "LLMs", items: ["Hugging Face", "Groq", "Pydantic", "Structured outputs"] },
-  { group: "Backend", items: ["FastAPI", "Node.js", "Express", "REST", "WebSockets"] },
-  { group: "Data", items: ["PostgreSQL", "MongoDB", "Redis"] },
   {
-    group: "Tooling",
-    items: ["Docker", "AWS", "Git", "GitHub Actions", "Streamlit", "React", "Tailwind CSS"],
+    group: "Engineering",
+    items: [
+      "FastAPI",
+      "Node.js",
+      "React",
+      "Next.js",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "Git",
+      "Streamlit",
+    ],
+  },
+];
+
+export const leadership = [
+  {
+    role: "Campus Ambassador",
+    org: "GeeksforGeeks",
+    icon: "geeksforgeeks",
+    period: "Jan 2026 — Jun 2026",
+    detail:
+      "Organised and ran HackIndia Beast, a 200+ participant campus hackathon, and managed the judges. Received a letter of recommendation from GeeksforGeeks.",
+  },
+  {
+    role: "Team Lead",
+    org: "Smart India Hackathon",
+    initials: "SIH",
+    detail: "Led a 5-person team, divided the work and coordinated the final submission.",
   },
 ];
 
@@ -283,18 +334,13 @@ export const achievements = [
   {
     title: "LeetCode",
     icon: "leetcode",
-    detail: "Max rating 1500 · 360+ problems solved",
+    detail: "Contest rating 1400+ · 390+ problems solved",
     href: "https://leetcode.com/u/n3qEbroOHI/",
   },
   {
     title: "Codeforces",
     icon: "codeforces",
-    detail: "Pupil, max rating 902 · 118+ problems solved",
-  },
-  {
-    title: "GeeksforGeeks",
-    icon: "geeksforgeeks",
-    detail: "Letter of recommendation for leading the campus technical community",
+    detail: "Rating 1400 · 160+ problems solved",
   },
   {
     title: "Infosys Springboard",
@@ -305,9 +351,9 @@ export const achievements = [
 
 export const education = {
   school: "Ajay Kumar Garg Engineering College",
-  degree: "B.Tech, Computer Science",
-  period: "2024 — 2028",
-  detail: "CGPA 7.8 / 10 · Data structures, algorithms, OOP",
+  degree: "B.Tech, AI and Machine Learning",
+  period: "2021 — 2025",
+  detail: "CGPA 8.0 / 10 · Data structures, algorithms, OOP",
 };
 
 export const nav = [

@@ -28,7 +28,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -3 }}>{site.name}</div>
           <div style={{ fontSize: 40, color: "#6b6b70" }}>
-            Machine learning systems and the backends that serve them
+            {`${site.role} · ${site.tagline}`}
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#a1a1a6" }}>

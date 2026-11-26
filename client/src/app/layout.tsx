@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const description = `${site.name} is a machine learning engineer and backend developer building ML systems that ship as production software. ${site.availability}.`;
+const description = `${site.name} is an AI trainer and code evaluator who evaluates frontier LLMs and coding agents, writes agentic benchmark tasks and builds deterministic graders. ${site.availability}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,11 +27,14 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.url }],
   keywords: [
     "Nihal Yadav",
-    "Machine Learning Engineer",
-    "Backend Developer",
+    "AI Trainer",
+    "Code Evaluator",
+    "LLM Evaluation",
+    "Rubric Design",
+    "Automated Grading",
+    "Agentic Benchmarks",
+    "Machine Learning",
     "Python",
-    "FastAPI",
-    "TensorFlow",
     "Portfolio",
   ],
   openGraph: {
