@@ -18,7 +18,7 @@ export const personalInfo = {
 
 export const bio = [
   "I build ML pipelines end-to-end: from feature engineering and model training to wrapping everything in a clean REST API that actually handles traffic.",
-  "My recent work includes multi-class crop recommendation systems and time-series crypto forecasting — both deployed and live. I'm a B.Tech CS student at AKGEC (graduating 2028) who writes Python for models and Node.js/Express for the services around them.",
+  "My recent work includes multi-class crop recommendation systems and time-series crypto forecasting — both deployed and live. I'm a B.Tech CS student at AKGEC who writes Python for models and Node.js/Express for the services around them.",
   "I'm looking for remote ML or backend roles where I ship real software, not slide decks.",
 ];
 
@@ -201,7 +201,6 @@ export const education = {
   school: "Ajay Kumar Garg Engineering College",
   degree: "B.Tech in Computer Science",
   location: "Ghaziabad, U.P.",
-  period: "2024 – 2028 (Expected)",
   gpa: "8.0 / 10 CGPA",
 };
 

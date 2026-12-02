@@ -294,7 +294,6 @@ export const achievements = [
 export const education = {
   school: "Ajay Kumar Garg Engineering College",
   degree: "B.Tech, Computer Science",
-  period: "2024 — 2028",
   detail: "CGPA 7.8 / 10 · Data structures, algorithms, OOP",
 };
 

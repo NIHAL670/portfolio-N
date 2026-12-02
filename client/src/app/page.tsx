@@ -410,7 +410,6 @@ function Recognition() {
               </p>
             </div>
           </div>
-          <p className="shrink-0 font-mono text-xs text-muted">{education.period}</p>
         </div>
       </Reveal>
     </Section>
