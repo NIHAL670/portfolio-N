@@ -78,16 +78,27 @@ function Hero() {
               <ul className="flex items-center gap-1">
                 {site.socials.map((s) => (
                   <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={s.label}
-                      title={s.label}
-                      className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-line/60 hover:text-fg"
-                    >
-                      <BrandIcon name={s.icon} size={18} />
-                    </a>
+                    {s.href ? (
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={s.label}
+                        title={s.label}
+                        className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-line/60 hover:text-fg"
+                      >
+                        <BrandIcon name={s.icon} size={18} />
+                      </a>
+                    ) : (
+                      <span
+                        role="img"
+                        aria-label={s.label}
+                        title={s.label}
+                        className="grid size-10 place-items-center text-muted"
+                      >
+                        <BrandIcon name={s.icon} size={18} />
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -462,15 +473,22 @@ function Contact() {
             <ul className="mt-8 grid gap-3 text-sm">
               {site.socials.map((s) => (
                 <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-3 text-muted transition-colors hover:text-fg"
-                  >
-                    <BrandIcon name={s.icon} size={16} />
-                    {s.label}
-                  </a>
+                  {s.href ? (
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-3 text-muted transition-colors hover:text-fg"
+                    >
+                      <BrandIcon name={s.icon} size={16} />
+                      {s.label}
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-3 text-muted">
+                      <BrandIcon name={s.icon} size={16} />
+                      {s.label}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

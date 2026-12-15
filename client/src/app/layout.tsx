@@ -67,7 +67,7 @@ const personJsonLd = {
   email: `mailto:${site.email}`,
   jobTitle: site.role,
   alumniOf: "Ajay Kumar Garg Engineering College",
-  sameAs: site.socials.map((s) => s.href),
+  sameAs: site.socials.flatMap((s) => s.href ?? []),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

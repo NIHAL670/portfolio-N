@@ -30,7 +30,8 @@ export const site = {
       icon: "linkedin",
     },
     { label: "Hugging Face", href: "https://huggingface.co/NIHAL670", icon: "huggingface" },
-    { label: "LeetCode", href: "https://leetcode.com/u/n3qEbroOHI/", icon: "leetcode" },
+    // href null = shown without a link.
+    { label: "LeetCode", href: null as string | null, icon: "leetcode" },
   ],
 };
 
@@ -337,7 +338,7 @@ export const achievements = [
     title: "LeetCode",
     icon: "leetcode",
     detail: "Contest rating 1400+ · 390+ problems solved",
-    href: "https://leetcode.com/u/n3qEbroOHI/",
+    href: null as string | null, // null = card is not clickable
   },
   {
     title: "Codeforces",
