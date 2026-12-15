@@ -13,6 +13,7 @@ import {
   type Project,
 } from "@/content/site";
 import { SiteHeader } from "@/components/site-header";
+import { ResumeLink } from "@/components/resume-link";
 import { Reveal } from "@/components/reveal";
 import { CopyEmail } from "@/components/copy-email";
 import { ContactForm } from "@/components/contact-form";
@@ -72,15 +73,7 @@ function Hero() {
               >
                 Get in touch
               </a>
-              <a
-                href={site.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium transition-colors hover:border-subtle"
-              >
-                View resume
-                <ArrowUpRight width={14} height={14} className="text-muted" />
-              </a>
+              <ResumeLink variant="hero" />
               <span className="mx-2 hidden h-6 w-px bg-line sm:block" aria-hidden="true" />
               <ul className="flex items-center gap-1">
                 {site.socials.map((s) => (

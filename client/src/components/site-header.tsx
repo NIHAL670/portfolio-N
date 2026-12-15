@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
 import { ThemeToggle } from "./theme-toggle";
-import { ArrowUpRight } from "./icons";
+import { ResumeLink } from "./resume-link";
 
 export function SiteHeader() {
   const [active, setActive] = useState<string | null>(null);
@@ -65,15 +65,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <span className="mx-1 hidden h-4 w-px bg-line sm:block" />
-          <a
-            href={site.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-fg"
-          >
-            Resume
-            <ArrowUpRight width={13} height={13} />
-          </a>
+          <ResumeLink variant="header" />
           <ThemeToggle />
         </nav>
       </div>

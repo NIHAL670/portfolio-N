@@ -14,8 +14,10 @@ export const site = {
   // To switch it to `email` above: change it, send one test message from the live site,
   // then click the activation link FormSubmit emails to that address.
   formInbox: "ynihal494@gmail.com",
-  // To update: replace client/public/Nihal-Yadav-Resume.pdf with the new file.
-  resumeUrl: "/Nihal-Yadav-Resume.pdf",
+  // null = resume locked: both resume buttons show a lock and don't open anything.
+  // To unlock: put the PDF in client/public/ and set this to its path, e.g. "/Nihal-Yadav-Resume.pdf".
+  // Anything in client/public/ is reachable by direct link, so keep the PDF out of there while locked.
+  resumeUrl: null as string | null,
   availability: "Available 30–40 hrs/week · overlaps US time zones",
   headline: "I evaluate frontier LLMs and coding agents, and build the graders that score them.",
   intro:
