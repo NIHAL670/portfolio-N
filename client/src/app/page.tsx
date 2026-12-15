@@ -43,85 +43,65 @@ export default function Home() {
 function Hero() {
   return (
     <section id="top" className={`${container} pt-12 pb-20 sm:pt-20 lg:pb-24`}>
-      <div className="grid items-center gap-14 lg:grid-cols-[1fr_280px] lg:gap-20">
-        <div>
-          <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-sm text-muted">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2 rounded-full bg-accent" />
-              </span>
-              {site.availability}
-            </p>
-          </Reveal>
+      <div className="max-w-3xl">
+        <Reveal>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-sm text-muted">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent" />
+            </span>
+            {site.availability}
+          </p>
+        </Reveal>
 
-          <Reveal delay={0.05}>
-            <h1 className="mt-6 text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.6rem]">
-              {site.headline}
-            </h1>
-          </Reveal>
+        <Reveal delay={0.05}>
+          <h1 className="mt-6 text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.6rem]">
+            {site.headline}
+          </h1>
+        </Reveal>
 
-          <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">{site.intro}</p>
-          </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">{site.intro}</p>
+        </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="#contact"
-                className="rounded-lg bg-fg px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-              >
-                Get in touch
-              </a>
-              <ResumeLink variant="hero" />
-              <span className="mx-2 hidden h-6 w-px bg-line sm:block" aria-hidden="true" />
-              <ul className="flex items-center gap-1">
-                {site.socials.map((s) => (
-                  <li key={s.label}>
-                    {s.href ? (
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={s.label}
-                        title={s.label}
-                        className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-line/60 hover:text-fg"
-                      >
-                        <BrandIcon name={s.icon} size={18} />
-                      </a>
-                    ) : (
-                      <span
-                        role="img"
-                        aria-label={s.label}
-                        title={s.label}
-                        className="grid size-10 place-items-center text-muted"
-                      >
-                        <BrandIcon name={s.icon} size={18} />
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.1} className="mx-auto w-full max-w-[280px]">
-          <figure className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_-20px_rgba(0,0,0,0.2)]">
-            <div className="relative aspect-[4/5] bg-white">
-              <Image
-                src="/profile.jpg"
-                alt={`Portrait of ${site.name}`}
-                fill
-                priority
-                sizes="280px"
-                className="object-cover object-[50%_12%] dark:brightness-95"
-              />
-            </div>
-            <figcaption className="border-t border-line px-4 py-3 text-center text-sm font-medium">
-              {site.name}
-            </figcaption>
-          </figure>
+        <Reveal delay={0.15}>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a
+              href="#contact"
+              className="rounded-lg bg-fg px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            >
+              Get in touch
+            </a>
+            <ResumeLink variant="hero" />
+            <span className="mx-2 hidden h-6 w-px bg-line sm:block" aria-hidden="true" />
+            <ul className="flex items-center gap-1">
+              {site.socials.map((s) => (
+                <li key={s.label}>
+                  {s.href ? (
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={s.label}
+                      title={s.label}
+                      className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-line/60 hover:text-fg"
+                    >
+                      <BrandIcon name={s.icon} size={18} />
+                    </a>
+                  ) : (
+                    <span
+                      role="img"
+                      aria-label={s.label}
+                      title={s.label}
+                      className="grid size-10 place-items-center text-muted"
+                    >
+                      <BrandIcon name={s.icon} size={18} />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </div>
 
